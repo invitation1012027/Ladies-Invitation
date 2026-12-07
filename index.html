@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكاية الهدا وبجيلة — دعوة عقد قران</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F4EFE4',
+            roseTaif: '#D59DA0',
+            olive: '#616B54',
+            earth: '#683842',
+            mutedGold: '#E8DEC8',
+          },
+          fontFamily: {
+            amiri: ['"Amiri"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            ibm: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            tajawal: ['"Tajawal"', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -20px rgba(104, 56, 66, 0.16)',
+            softCard: '0 10px 35px -15px rgba(104, 56, 66, 0.11)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #F4EFE4;
+      --rose-taif: #D59DA0;
+      --olive: #616B54;
+      --burgundy: #683842;
+      --sand-beige: #E8DEC8;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--burgundy);
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .paper-grain {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(213, 157, 160, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(232, 222, 200, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(97, 107, 84, 0.08) 0%, transparent 50%);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateY(7px);
+        opacity: 1;
+      }
+    }
+
+    .animate-gentle-float {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes leafSway {
+      0%, 100% {
+        transform: rotate(-1deg);
+      }
+      50% {
+        transform: rotate(1.4deg);
+      }
+    }
+
+    .botanical-sway {
+      animation: leafSway 7s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(104, 56, 66, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(104, 56, 66, 0.6);
+    }
+  </style>
+</head>
+
+<body class="paper-grain selection:bg-roseTaif/35 selection:text-earth">
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 py-4 flex items-center justify-between pointer-events-none">
+    <a
+      id="storyBadgeLink"
+      href="#hero"
+      class="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-ivory/85 backdrop-blur-md border border-earth/20 text-earth/90 hover:text-earth hover:border-earth/45 transition-all duration-300 shadow-sm text-xs sm:text-sm font-tajawal"
+      aria-label="العودة إلى البداية"
+    >
+      <span class="w-2 h-2 rounded-full bg-roseTaif"></span>
+      <span class="hidden sm:inline">الهدا وبجيلة</span>
+    </a>
+
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        onclick="toggleAmbientSound()"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/85 backdrop-blur-md border border-earth/20 text-earth hover:border-earth/45 hover:bg-mutedGold/40 transition-all duration-300 shadow-sm text-xs sm:text-sm font-tajawal"
+        aria-pressed="false"
+        title="تشغيل أو إيقاف النغمة الهادئة"
+      >
+        <svg id="soundIconMuted" class="w-4 h-4 text-earth/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6" />
+        </svg>
+        <svg id="soundIconActive" class="w-4 h-4 text-olive hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+        </svg>
+        <span id="soundLabel">موسيقى هادئة</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الأول: الواجهة الافتتاحية -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 pt-24 pb-16 text-center overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full bg-roseTaif/20 blur-3xl transition-transform duration-700"
+      ></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+        <div class="mb-7 sm:mb-9 relative flex items-center justify-center">
+          <svg
+            id="heroRosebudSvg"
+            viewBox="0 0 220 220"
+            class="w-36 h-36 sm:w-44 sm:h-44 overflow-visible drop-shadow-[0_12px_28px_rgba(104,56,66,0.18)]"
+            aria-label="برعم ورد طائفي يتفتح تدريجياً"
+          >
+            <g stroke="#616B54" stroke-width="1.6" fill="none" stroke-linecap="round">
+              <path d="M110 142 C110 172, 108 194, 110 212" />
+              <path
+                id="budLeafLeft"
+                d="M110 178 C88 172, 74 158, 72 146 C88 148, 102 160, 110 178 Z"
+                fill="rgba(97, 107, 84, 0.28)"
+              />
+              <path
+                id="budLeafRight"
+                d="M110 184 C132 178, 146 164, 148 152 C132 154, 118 166, 110 184 Z"
+                fill="rgba(97, 107, 84, 0.28)"
+              />
+            </g>
+
+            <g stroke="#683842" stroke-width="1.35" stroke-linejoin="round">
+              <path
+                id="petalBack"
+                d="M110 42 C136 52, 146 86, 132 122 C118 134, 102 134, 88 122 C74 86, 84 52, 110 42 Z"
+                fill="rgba(213, 157, 160, 0.48)"
+              />
+              <path
+                id="petalLeftOuter"
+                d="M94 64 C66 70, 52 96, 62 126 C74 138, 94 138, 108 128 C102 102, 98 82, 94 64 Z"
+                fill="rgba(213, 157, 160, 0.68)"
+              />
+              <path
+                id="petalRightOuter"
+                d="M126 64 C154 70, 168 96, 158 126 C146 138, 126 138, 112 128 C118 102, 122 82, 126 64 Z"
+                fill="rgba(213, 157, 160, 0.68)"
+              />
+              <path
+                id="petalFrontLeft"
+                d="M84 86 C68 98, 68 122, 86 136 C98 142, 108 138, 110 130 C98 118, 90 102, 84 86 Z"
+                fill="rgba(213, 157, 160, 0.85)"
+              />
+              <path
+                id="petalFrontRight"
+                d="M136 86 C152 98, 152 122, 134 136 C122 142, 112 138, 110 130 C122 118, 130 102, 136 86 Z"
+                fill="rgba(213, 157, 160, 0.85)"
+              />
+              <path
+                id="petalCore"
+                d="M110 66 C124 78, 126 106, 110 128 C94 106, 96 78, 110 66 Z"
+                fill="rgba(232, 222, 200, 0.65)"
+                stroke="#683842"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <h1
+          id="heroTitle"
+          class="font-amiri text-4xl sm:text-6xl text-earth font-bold tracking-normal leading-tight mb-5 reveal-item is-visible"
+        >
+          ثمة سرٌّ صغير...
+        </h1>
+
+        <p
+          id="heroSubtext"
+          class="font-ibm text-base sm:text-xl text-earth/85 leading-relaxed max-w-xl mb-6 reveal-item is-visible"
+        >
+          خبّأناه طويلاً، واحتفظنا به بين تفاصيل الأيام... واليوم حان وقت البوح به.
+        </p>
+
+        <div
+          id="heroProgressiveReveal"
+          class="opacity-0 translate-y-4 transition-all duration-1000 ease-out mb-9 px-5 py-3.5 rounded-2xl bg-mutedGold/45 border border-earth/15"
+        >
+          <p id="heroRevealText" class="font-amiri text-xl sm:text-2xl text-earth font-normal leading-relaxed">
+            نعلن عقد قراننا، وندعوكم لتكونوا أول الشاهدين على البداية.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-6">
+          <a
+            href="#story"
+            class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-earth text-ivory font-tajawal text-sm sm:text-base tracking-wide hover:bg-earth/90 transition-all duration-300 shadow-editorial hover:-translate-y-0.5"
+          >
+            <span>اكتشفوا حكايتنا</span>
+            <svg
+              class="w-4 h-4 text-roseTaif transition-transform duration-300 group-hover:translate-y-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a
+            href="#story"
+            aria-label="التمرير إلى الأسفل"
+            class="animate-gentle-float flex flex-col items-center gap-1.5 text-earth/75 hover:text-earth transition-colors"
+          >
+            <span class="text-[11px] font-tajawal tracking-wider">مرّر بهدوء</span>
+            <span class="w-[1px] h-7 bg-gradient-to-b from-earth/60 to-transparent"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-earth/25 to-transparent"></div>
+    </div>
+
+    <!-- القسم الثاني: حكاية الهدا وبجيلة -->
+    <section
+      id="story"
+      class="relative py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto overflow-hidden"
+    >
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-item">
+        <span class="inline-block text-xs sm:text-sm font-tajawal text-olive font-medium tracking-widest mb-3">
+          الرمزية والجذور
+        </span>
+        <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold leading-snug mb-6">
+          من أرضين... تفتّحت حكاية واحدة
+        </h2>
+        <p id="storyNarrativeText" class="font-ibm text-base sm:text-xl text-earth/85 leading-loose">
+          من الهدا يبدأ عبير الورد الطائفي الدافئ، ومن بجيلة يزهر اللوز البجلي بصفائه؛ وبين نسمتين مختلفتين وُلدت حكايتنا.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-8 md:gap-4">
+        <div
+          id="taifSideBox"
+          class="reveal-item flex flex-col items-center text-center p-6 sm:p-8 rounded-3xl bg-mutedGold/35 border border-roseTaif/45 shadow-softCard transition-transform duration-700"
+        >
+          <div class="w-36 h-36 sm:w-44 sm:h-44 mb-5 botanical-sway">
+            <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="رسم نباتي للورد الطائفي في الهدا">
+              <g fill="none" stroke="#683842" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M100 185 C98 152, 102 126, 100 105" stroke="#616B54" stroke-width="1.7" />
+                <path d="M100 156 C76 150, 62 134, 62 118 C80 122, 92 136, 100 156 Z" fill="rgba(97, 107, 84, 0.24)" stroke="#616B54" />
+                <path d="M100 164 C124 158, 138 142, 138 126 C120 130, 108 144, 100 164 Z" fill="rgba(97, 107, 84, 0.24)" stroke="#616B54" />
+                <path d="M100 42 C128 42, 148 64, 144 92 C140 112, 120 122, 100 122 C80 122, 60 112, 56 92 C52 64, 72 42, 100 42 Z" fill="rgba(213, 157, 160, 0.38)" />
+                <path d="M100 54 C120 54, 134 70, 130 90 C126 104, 114 112, 100 112 C86 112, 74 104, 70 90 C66 70, 80 54, 100 54 Z" fill="rgba(213, 157, 160, 0.62)" />
+                <path d="M100 66 C113 68, 120 80, 116 92 C112 100, 106 104, 100 104 C94 104, 88 100, 84 92 C80 80, 87 68, 100 66 Z" fill="rgba(213, 157, 160, 0.82)" />
+                <path d="M100 88 C104 88, 106 84, 103 81 C100 78, 95 80, 95 85 C95 91, 102 95, 108 92" stroke="#683842" stroke-width="1.3" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-xs font-tajawal text-earth/75 mb-1">عبير الورد الطائفي</span>
+          <h3 class="font-ruqaa text-3xl sm:text-4xl text-earth mb-2">الهدا</h3>
+          <p class="font-ibm text-sm text-earth/80 leading-relaxed">
+            دفء المرتفعات ونفحات الورد الطائفي التي تمنح الحكاية عبقها الأصيل وحضورها الهادئ.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center py-4 text-center">
+          <div class="w-16 h-16 rounded-full border border-earth/30 bg-mutedGold/50 flex items-center justify-center mb-3 shadow-sm">
+            <span class="font-amiri text-2xl text-earth">✦</span>
+          </div>
+          <p class="font-amiri italic text-lg sm:text-xl text-earth/85 max-w-[14rem] leading-relaxed">
+            «بين نسمتين مختلفتين... تفتّح اللقاء»
+          </p>
+          <div class="mt-4 w-24 h-[1.5px] bg-gradient-to-r from-roseTaif via-earth/50 to-olive"></div>
+        </div>
+
+        <div
+          id="bajilahSideBox"
+          class="reveal-item flex flex-col items-center text-center p-6 sm:p-8 rounded-3xl bg-mutedGold/35 border border-olive/35 shadow-softCard transition-transform duration-700"
+        >
+          <div class="w-36 h-36 sm:w-44 sm:h-44 mb-5 botanical-sway" style="animation-delay: -2.4s;">
+            <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="رسم نباتي لزهر اللوز البجلي في بجيلة">
+              <g fill="none" stroke="#683842" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M52 162 C88 134, 122 102, 152 62" stroke="#616B54" stroke-width="1.7" />
+                <path d="M84 134 C72 122, 68 106, 74 96 C84 104, 88 118, 84 134 Z" fill="rgba(97, 107, 84, 0.25)" stroke="#616B54" />
+                <path d="M116 102 C128 110, 142 108, 150 100 C140 94, 126 96, 116 102 Z" fill="rgba(97, 107, 84, 0.25)" stroke="#616B54" />
+                <g transform="translate(114, 86)">
+                  <path d="M0 -6 C-10 -24, -26 -20, -22 -4 C-18 6, -6 4, 0 -6 Z" fill="rgba(244, 239, 228, 0.9)" stroke="#683842" />
+                  <path d="M4 -4 C22 -14, 28 2, 14 12 C4 16, -2 6, 4 -4 Z" fill="rgba(244, 239, 228, 0.9)" stroke="#683842" />
+                  <path d="M4 2 C18 16, 8 30, -6 22 C-14 16, -8 6, 4 2 Z" fill="rgba(213, 157, 160, 0.42)" stroke="#683842" />
+                  <path d="M-2 2 C-14 18, -28 10, -24 -4 C-20 -12, -8 -8, -2 2 Z" fill="rgba(244, 239, 228, 0.9)" stroke="#683842" />
+                  <path d="M0 -6 C-6 -22, 10 -28, 16 -14 C18 -4, 8 2, 0 -6 Z" fill="rgba(213, 157, 160, 0.35)" stroke="#683842" />
+                  <circle cx="0" cy="0" r="3.4" fill="#683842" stroke="none" />
+                  <path d="M0 0 L-5 -7 M0 0 L5 -6 M0 0 L6 2 M0 0 L-4 6" stroke="#616B54" stroke-width="1.1" />
+                </g>
+                <g transform="translate(148, 66)">
+                  <path d="M0 0 C-6 -10, -2 -20, 6 -22 C12 -14, 10 -4, 0 0 Z" fill="rgba(213, 157, 160, 0.52)" stroke="#683842" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <span class="text-xs font-tajawal text-olive font-medium mb-1">صفاء زهر اللوز البجلي</span>
+          <h3 class="font-ruqaa text-3xl sm:text-4xl text-earth mb-2">بجيلة</h3>
+          <p class="font-ibm text-sm text-earth/80 leading-relaxed">
+            نقاء البدايات ورقة زهر اللوز البجلي الذي يزهر بصفاءٍ يضيء تفاصيل الطريق.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الثالث: إعلان عقد القران -->
+    <section
+      id="announcement"
+      class="relative py-24 sm:py-36 px-5 sm:px-8 overflow-hidden"
+    >
+      <div class="max-w-4xl mx-auto relative">
+        <div
+          id="peakBloomCard"
+          class="reveal-item relative rounded-[2rem] sm:rounded-[2.75rem] bg-mutedGold/40 backdrop-blur-sm border border-earth/25 px-6 py-14 sm:px-14 sm:py-20 text-center shadow-editorial overflow-hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 180 180"
+            class="pointer-events-none absolute -top-2 -right-2 w-28 h-28 sm:w-40 sm:h-40 opacity-90"
+          >
+            <g fill="none" stroke-linecap="round">
+              <path d="M172 10 C130 22, 102 48, 84 82" stroke="#616B54" stroke-width="1.6" />
+              <path d="M142 20 C136 6, 122 4, 118 14 C124 22, 134 24, 142 20 Z" fill="rgba(97, 107, 84, 0.28)" stroke="#616B54" stroke-width="1.2" />
+              <circle cx="114" cy="36" r="14" fill="rgba(213, 157, 160, 0.52)" stroke="#683842" stroke-width="1.25" />
+              <circle cx="114" cy="36" r="6" fill="rgba(213, 157, 160, 0.85)" stroke="#683842" stroke-width="1" />
+              <circle cx="94" cy="62" r="9" fill="rgba(244, 239, 228, 0.9)" stroke="#683842" stroke-width="1.2" />
+            </g>
+          </svg>
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 180 180"
+            class="pointer-events-none absolute -bottom-2 -left-2 w-28 h-28 sm:w-40 sm:h-40 opacity-90 rotate-180"
+          >
+            <g fill="none" stroke-linecap="round">
+              <path d="M172 10 C130 22, 102 48, 84 82" stroke="#616B54" stroke-width="1.6" />
+              <path d="M142 20 C136 6, 122 4, 118 14 C124 22, 134 24, 142 20 Z" fill="rgba(97, 107, 84, 0.28)" stroke="#616B54" stroke-width="1.2" />
+              <circle cx="114" cy="36" r="14" fill="rgba(213, 157, 160, 0.52)" stroke="#683842" stroke-width="1.25" />
+              <circle cx="114" cy="36" r="6" fill="rgba(213, 157, 160, 0.85)" stroke="#683842" stroke-width="1" />
+              <circle cx="94" cy="62" r="9" fill="rgba(244, 239, 228, 0.9)" stroke="#683842" stroke-width="1.2" />
+            </g>
+          </svg>
+
+          <span class="inline-block text-xs sm:text-sm font-tajawal text-olive font-medium tracking-widest mb-3">
+            إعلان عقد القران
+          </span>
+
+          <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold mb-5">
+            بكل الحب... نشارككم فرحتنا
+          </h2>
+
+          <p id="announcementText" class="font-ibm text-base sm:text-lg text-earth/85 max-w-xl mx-auto leading-relaxed mb-10">
+            بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.
+          </p>
+
+          <div class="my-6 py-6 px-4 border-y border-earth/20 max-w-2xl mx-auto">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-7">
+              <span
+                id="displayGroomName"
+                class="font-ruqaa text-4xl sm:text-6xl text-earth leading-relaxed"
+              >
+                فيصل العتيبي
+              </span>
+
+              <span class="font-amiri italic text-2xl sm:text-4xl text-roseTaif font-bold px-2">
+                و
+              </span>
+
+              <span
+                id="displayBrideName"
+                class="font-ruqaa text-4xl sm:text-6xl text-earth leading-relaxed"
+              >
+                سارة الغامدي
+              </span>
+            </div>
+          </div>
+
+          <p class="font-amiri text-xl sm:text-2xl text-olive font-bold mt-8">
+            «بارك الله لنا وبارك علينا وجمع بيننا في خير»
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الرابع: تفاصيل المناسبة -->
+    <section
+      id="details"
+      class="relative py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto"
+    >
+      <div class="text-center max-w-xl mx-auto mb-14 reveal-item">
+        <span class="inline-block text-xs sm:text-sm font-tajawal text-olive font-medium tracking-widest mb-2">
+          الزمان والمكان
+        </span>
+        <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold">
+          موعد ننتظره معكم
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10 reveal-item">
+        <div class="p-6 rounded-2xl bg-mutedGold/35 border border-earth/15 shadow-softCard flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-roseTaif/25 text-earth flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xs font-tajawal text-earth/70 mb-0.5">اليوم</span>
+            <span id="detailDay" class="font-ibm text-base sm:text-lg font-medium text-earth">الجمعة</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-mutedGold/35 border border-earth/15 shadow-softCard flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-roseTaif/25 text-earth flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xs font-tajawal text-earth/70 mb-0.5">التاريخ</span>
+            <span id="detailDateText" class="font-ibm text-base sm:text-lg font-medium text-earth">18 ديسمبر 2026</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-mutedGold/35 border border-earth/15 shadow-softCard flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-roseTaif/25 text-earth flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xs font-tajawal text-earth/70 mb-0.5">الوقت</span>
+            <span id="detailTime" class="font-ibm text-base sm:text-lg font-medium text-earth">08:30 مساءً</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-mutedGold/35 border border-earth/15 shadow-softCard flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full bg-olive/20 text-olive flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xs font-tajawal text-earth/70 mb-0.5">المدينة</span>
+            <span id="detailCity" class="font-ibm text-base sm:text-lg font-medium text-earth">الطائف</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-mutedGold/35 border border-earth/15 shadow-softCard flex items-center gap-4 sm:col-span-2">
+          <div class="w-11 h-11 rounded-full bg-olive/20 text-olive flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.35-7-12a7 7 0 0114 0c0 5.65-7 12-7 12z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xs font-tajawal text-earth/70 mb-0.5">المكان</span>
+            <span id="detailVenue" class="font-ibm text-base sm:text-lg font-medium text-earth">قاعة أجنحة الورد — طريق الهدا</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-item rounded-3xl bg-mutedGold/35 border border-earth/20 p-6 sm:p-10 text-center shadow-softCard">
+        <div id="countdownWrapper">
+          <p id="countdownLabel" class="text-xs sm:text-sm font-tajawal text-earth/80 mb-4">
+            متبقٍ على لقائنا الغالي
+          </p>
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-md mx-auto">
+            <div class="p-3 sm:p-4 rounded-2xl bg-ivory border border-earth/20">
+              <div id="cdDays" class="font-amiri text-2xl sm:text-4xl font-bold text-earth">00</div>
+              <div class="text-xs font-tajawal text-earth/75 mt-1">أيام</div>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-ivory border border-earth/20">
+              <div id="cdHours" class="font-amiri text-2xl sm:text-4xl font-bold text-earth">00</div>
+              <div class="text-xs font-tajawal text-earth/75 mt-1">ساعات</div>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-ivory border border-earth/20">
+              <div id="cdMinutes" class="font-amiri text-2xl sm:text-4xl font-bold text-earth">00</div>
+              <div class="text-xs font-tajawal text-earth/75 mt-1">دقائق</div>
+            </div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-ivory border border-earth/20">
+              <div id="cdSeconds" class="font-amiri text-2xl sm:text-4xl font-bold text-earth">00</div>
+              <div class="text-xs font-tajawal text-earth/75 mt-1">ثوانٍ</div>
+            </div>
+          </div>
+          <p id="countdownPassedMsg" class="hidden font-amiri text-xl text-olive mt-2">
+            لقد حلّ موعد الفرح، ونسأل الله أن يجعل أيامهما عامرة بالمودة والسكينة.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-item mt-6 rounded-3xl bg-mutedGold/35 border border-earth/20 p-6 sm:p-8 shadow-softCard">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
+          <div class="text-center sm:text-right">
+            <span class="inline-block text-xs font-tajawal text-olive font-medium mb-1">
+              الوصول والتنبيه بالموعد
+            </span>
+            <p class="font-ibm text-sm sm:text-base text-earth/85">
+              يمكنكم فتح الموقع مباشرة على الخريطة أو حفظ الموعد في تقويمكم.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
+            <a
+              id="mapLinkBtn"
+              href="https://maps.google.com/?q=Al+Hada+Taif"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-earth text-earth hover:bg-earth hover:text-ivory font-tajawal text-sm sm:text-base transition-all duration-300"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.35-7-12a7 7 0 0114 0c0 5.65-7 12-7 12z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+              <span>افتح الموقع على الخريطة</span>
+            </a>
+
+            <button
+              id="addToCalendarBtn"
+              type="button"
+              onclick="addEventToCalendar()"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-olive hover:bg-olive/90 text-ivory font-tajawal text-sm sm:text-base transition-all duration-300 shadow-sm hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+              </svg>
+              <span>إضافة إلى التقويم</span>
+            </button>
+          </div>
+        </div>
+
+        <p
+          id="calendarFeedbackMsg"
+          class="hidden mt-4 text-center sm:text-right text-xs sm:text-sm font-tajawal text-olive font-medium"
+        >
+          تم تجهيز ملف التقويم (.ics) بنجاح — افتحه لإضافة الموعد إلى تقويمك.
+        </p>
+      </div>
+    </section>
+
+    <!-- القسم الخامس: تأكيد الحضور RSVP -->
+    <section
+      id="rsvp"
+      class="relative pt-20 sm:pt-28 pb-24 sm:pb-32 px-5 sm:px-8 max-w-3xl mx-auto"
+    >
+      <div class="text-center mb-10 reveal-item">
+        <span class="inline-block text-xs sm:text-sm font-tajawal text-olive font-medium tracking-widest mb-2">
+          تأكيد الحضور
+        </span>
+        <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold mb-4">
+          بوجودكم تكتمل فرحتنا
+        </h2>
+        <p id="rsvpIntroText" class="font-ibm text-base sm:text-lg text-earth/85 leading-relaxed max-w-xl mx-auto">
+          يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.
+        </p>
+        <p id="rsvpDeadlineNote" class="text-xs sm:text-sm font-tajawal text-olive font-medium mt-3"></p>
+      </div>
+
+      <div class="reveal-item rounded-[2rem] bg-mutedGold/40 backdrop-blur-sm border border-earth/20 p-6 sm:p-10 shadow-editorial">
+        <div
+          id="rsvpClosedBanner"
+          class="hidden mb-6 p-4 rounded-2xl bg-roseTaif/25 border border-roseTaif text-earth text-sm font-ibm text-center"
+        >
+          نعتذر، لقد انتهت فترة تأكيد الحضور المحددة مسبقاً. يمكنكم التواصل مباشرة مع أهل العروسين لأي استفسار.
+        </div>
+
+        <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-6" novalidate>
+          <div>
+            <label for="guestName" class="block text-sm font-tajawal font-medium text-earth mb-2">
+              الاسم الكامل <span class="text-roseTaif">*</span>
+            </label>
+            <input
+              id="guestName"
+              name="guestName"
+              type="text"
+              required
+              placeholder="اكتب اسمك الكريم هنا"
+              class="w-full px-4 py-3 rounded-xl bg-ivory/90 border border-earth/25 text-earth placeholder:text-earth/45 focus:outline-none focus:border-earth transition-colors font-ibm text-sm sm:text-base"
+            />
+            <p id="nameErrorMsg" class="hidden text-xs text-earth font-medium font-ibm mt-1.5">
+              يرجى إدخال الاسم الكامل قبل إرسال الرد.
+            </p>
+          </div>
+
+          <div>
+            <span class="block text-sm font-tajawal font-medium text-earth mb-2.5">
+              ردكم الكريم <span class="text-roseTaif">*</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <label class="cursor-pointer group relative">
+                <input
+                  type="radio"
+                  name="attendanceStatus"
+                  value="attending"
+                  checked
+                  class="peer sr-only"
+                />
+                <div class="p-4 rounded-2xl border border-earth/25 bg-ivory/80 peer-checked:border-olive peer-checked:bg-olive/15 transition-all flex items-center gap-3">
+                  <span class="w-4 h-4 rounded-full border border-earth/50 peer-checked:border-olive flex items-center justify-center">
+                    <span class="w-2 h-2 rounded-full bg-olive opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></span>
+                  </span>
+                  <span class="font-ibm text-sm sm:text-base text-earth font-medium">يسعدني الحضور</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer group relative">
+                <input
+                  type="radio"
+                  name="attendanceStatus"
+                  value="apologizing"
+                  class="peer sr-only"
+                />
+                <div class="p-4 rounded-2xl border border-earth/25 bg-ivory/80 peer-checked:border-roseTaif peer-checked:bg-roseTaif/25 transition-all flex items-center gap-3">
+                  <span class="w-4 h-4 rounded-full border border-earth/50 peer-checked:border-earth flex items-center justify-center">
+                    <span class="w-2 h-2 rounded-full bg-earth opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></span>
+                  </span>
+                  <span class="font-ibm text-sm sm:text-base text-earth font-medium">أعتذر عن الحضور</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guestNotes" class="block text-sm font-tajawal font-medium text-earth mb-2">
+              ملاحظات أو دعوات طيبة (اختياري)
+            </label>
+            <textarea
+              id="guestNotes"
+              name="guestNotes"
+              rows="3"
+              placeholder="اكتبوا كلماتكم أو دعواتكم للعروسين..."
+              class="w-full px-4 py-3 rounded-xl bg-ivory/90 border border-earth/25 text-earth placeholder:text-earth/45 focus:outline-none focus:border-earth transition-colors font-ibm text-sm sm:text-base resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button
+              id="submitRsvpBtn"
+              type="submit"
+              class="w-full py-4 px-6 rounded-full bg-earth hover:bg-earth/90 text-ivory font-tajawal text-base font-medium transition-all duration-300 shadow-editorial hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              إرسال التأكيد
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="rsvpSuccessMessage"
+          class="hidden mt-6 p-6 rounded-2xl bg-olive/15 border border-olive/40 text-center space-y-2"
+        >
+          <p class="font-amiri text-2xl text-earth font-bold">وصلنا ردكم بكل محبة وامتنان</p>
+          <p id="rsvpSuccessDetail" class="font-ibm text-sm sm:text-base text-earth/85"></p>
+          <button
+            type="button"
+            onclick="resetRsvpForm()"
+            class="mt-3 inline-block text-xs font-tajawal underline text-earth/80 hover:text-earth"
+          >
+            إرسال رد آخر
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative pt-16 pb-16 px-5 sm:px-8 border-t border-earth/15 bg-mutedGold/30 text-center">
+    <div class="max-w-3xl mx-auto flex flex-col items-center">
+      <div class="w-44 h-28 mb-6">
+        <svg viewBox="0 0 260 150" class="w-full h-full" aria-label="رسم نباتي يجمع الورد الطائفي وزهر اللوز البجلي">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M35 112 C95 96, 165 96, 225 112" stroke="#616B54" stroke-width="1.6" />
+            <path d="M130 98 C130 74, 130 56, 130 42" stroke="#683842" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.45" />
+            <g transform="translate(185, 84)">
+              <circle cx="0" cy="0" r="22" fill="rgba(213, 157, 160, 0.42)" stroke="#683842" stroke-width="1.3" />
+              <circle cx="0" cy="0" r="13" fill="rgba(213, 157, 160, 0.72)" stroke="#683842" stroke-width="1.15" />
+              <circle cx="0" cy="0" r="5" fill="rgba(232, 222, 200, 0.85)" stroke="#683842" stroke-width="1" />
+            </g>
+            <g transform="translate(75, 84)">
+              <ellipse cx="0" cy="-12" rx="7" ry="11" fill="rgba(244,239,228,0.92)" stroke="#683842" stroke-width="1.2" />
+              <ellipse cx="11" cy="-4" rx="11" ry="7" fill="rgba(244,239,228,0.92)" stroke="#683842" stroke-width="1.2" />
+              <ellipse cx="7" cy="10" rx="7" ry="11" fill="rgba(213,157,160,0.4)" stroke="#683842" stroke-width="1.2" />
+              <ellipse cx="-7" cy="10" rx="7" ry="11" fill="rgba(244,239,228,0.92)" stroke="#683842" stroke-width="1.2" />
+              <ellipse cx="-11" cy="-4" rx="11" ry="7" fill="rgba(213,157,160,0.4)" stroke="#683842" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="3.2" fill="#616B54" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p id="footerQuote" class="font-amiri text-xl sm:text-2xl text-earth leading-relaxed max-w-xl">
+        حيث يلتقي الورد الطائفي بزهر اللوز البجلي، تبدأ حكايتنا... وبتشريفكم يكتمل الجمال.
+      </p>
+
+      <div class="mt-8 pt-5 border-t border-earth/15 w-full max-w-md">
+        <p class="font-ibm text-xs sm:text-sm text-earth/75 leading-relaxed">
+          «نُسجت هذه التجربة من خيالٍ هندسي، وصيغت تفاصيلها بيد المهندسة وجدان.»
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzH2LuguLF59tx50HxdlVJmkZRvjOxIfbZHVnA0iSbf1Kk6aN-6J4iJLsPKj9xFv3h2/exec';
+
+    const DEFAULT_CONFIG = {
+      groomName: 'فيصل العتيبي',
+      brideName: 'سارة الغامدي',
+      day: 'الجمعة',
+      dateLabel: '18 ديسمبر 2026',
+      eventIso: '2026-12-18T20:30',
+      timeLabel: '08:30 مساءً',
+      city: 'الطائف',
+      venue: 'قاعة أجنحة الورد — طريق الهدا',
+      mapUrl: 'https://maps.google.com/?q=Al+Hada+Taif',
+      rsvpDeadline: '2026-12-15',
+      announcementText: 'بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.',
+      rsvpIntroText: 'يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.',
+    };
+
+    let invitationConfig = { ...DEFAULT_CONFIG };
+    let countdownInterval = null;
+    let audioCtx = null;
+    let ambientGain = null;
+    let ambientOscillators = [];
+    let isSoundPlaying = false;
+
+    async function fetchLiveConfig() {
+      try {
+        const res = await fetch(`${API_URL}?action=getConfig`);
+        const data = await res.json();
+        if (data.ok && data.config && Object.keys(data.config).length > 0) {
+          invitationConfig = { ...DEFAULT_CONFIG, ...data.config };
+          renderInvitationConfig();
+        }
+      } catch (err) {
+        console.warn('تم استخدام الإعدادات الافتراضية:', err);
+      }
+    }
+
+    function renderInvitationConfig() {
+      document.getElementById('displayGroomName').textContent = invitationConfig.groomName;
+      document.getElementById('displayBrideName').textContent = invitationConfig.brideName;
+      document.getElementById('announcementText').textContent = invitationConfig.announcementText;
+      document.getElementById('rsvpIntroText').textContent = invitationConfig.rsvpIntroText;
+      document.getElementById('detailDay').textContent = invitationConfig.day;
+      document.getElementById('detailDateText').textContent = invitationConfig.dateLabel;
+      document.getElementById('detailTime').textContent = invitationConfig.timeLabel;
+      document.getElementById('detailCity').textContent = invitationConfig.city;
+      document.getElementById('detailVenue').textContent = invitationConfig.venue;
+      document.getElementById('mapLinkBtn').href = sanitizeUrl(invitationConfig.mapUrl);
+
+      updateRsvpDeadlineState();
+      startCountdownTimer();
+    }
+
+    function sanitizeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+      } catch (_) {}
+      return 'https://maps.google.com';
+    }
+
+    function updateRsvpDeadlineState() {
+      const noteEl = document.getElementById('rsvpDeadlineNote');
+      const closedBanner = document.getElementById('rsvpClosedBanner');
+      const formEl = document.getElementById('rsvpForm');
+
+      if (!invitationConfig.rsvpDeadline) {
+        if (noteEl) noteEl.textContent = '';
+        if (closedBanner) closedBanner.classList.add('hidden');
+        if (formEl) formEl.classList.remove('opacity-60', 'pointer-events-none');
+        return;
+      }
+
+      const deadlineEnd = new Date(`${invitationConfig.rsvpDeadline}T23:59:59`);
+      const isClosed = !isNaN(deadlineEnd.getTime()) && new Date() > deadlineEnd;
+
+      if (noteEl) {
+        noteEl.textContent = isClosed
+          ? `انتهى موعد تأكيد الحضور (${invitationConfig.rsvpDeadline})`
+          : `نرجو تأكيد ردكم قبل تاريخ ${invitationConfig.rsvpDeadline}`;
+      }
+      if (closedBanner) closedBanner.classList.toggle('hidden', !isClosed);
+      if (formEl) {
+        formEl.classList.toggle('opacity-60', isClosed);
+        formEl.classList.toggle('pointer-events-none', isClosed);
+      }
+    }
+
+    function startCountdownTimer() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const updateTick = () => {
+        const target = new Date(invitationConfig.eventIso);
+        const now = new Date();
+        const gridEl = document.getElementById('countdownGrid');
+        const labelEl = document.getElementById('countdownLabel');
+        const passedEl = document.getElementById('countdownPassedMsg');
+
+        if (isNaN(target.getTime()) || target.getTime() <= now.getTime()) {
+          gridEl?.classList.add('hidden');
+          labelEl?.classList.add('hidden');
+          passedEl?.classList.remove('hidden');
+          return;
+        }
+
+        gridEl?.classList.remove('hidden');
+        labelEl?.classList.remove('hidden');
+        passedEl?.classList.add('hidden');
+
+        const totalSeconds = Math.floor((target.getTime() - now.getTime()) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('cdDays').textContent = pad(Math.floor(totalSeconds / 86400));
+        document.getElementById('cdHours').textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+        document.getElementById('cdMinutes').textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+        document.getElementById('cdSeconds').textContent = pad(totalSeconds % 60);
+      };
+      updateTick();
+      countdownInterval = setInterval(updateTick, 1000);
+    }
+
+    function formatIcsDate(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}${pad(dateObj.getMonth() + 1)}${pad(dateObj.getDate())}T${pad(dateObj.getHours())}${pad(dateObj.getMinutes())}${pad(dateObj.getSeconds())}`;
+    }
+
+    function addEventToCalendar() {
+      const startDate = new Date(invitationConfig.eventIso);
+      const validStart = isNaN(startDate.getTime()) ? new Date('2026-12-18T20:30:00') : startDate;
+      const endDate = new Date(validStart.getTime() + 3 * 60 * 60 * 1000);
+      const title = `عقد قران ${invitationConfig.groomName} و ${invitationConfig.brideName}`;
+      const location = `${invitationConfig.venue} — ${invitationConfig.city}`;
+      const description = `${invitationConfig.announcementText} (${invitationConfig.timeLabel})`;
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Hada Bajilah Nikah//AR',
+        'BEGIN:VEVENT',
+        `UID:nikah-${validStart.getTime()}@hada-bajilah.com`,
+        `DTSTAMP:${formatIcsDate(new Date())}`,
+        `DTSTART:${formatIcsDate(validStart)}`,
+        `DTEND:${formatIcsDate(endDate)}`,
+        `SUMMARY:${title.replace(/,/g, '\\,')}`,
+        `LOCATION:${location.replace(/,/g, '\\,')}`,
+        `DESCRIPTION:${description.replace(/,/g, '\\,')}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'nikah-invitation.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      const feedback = document.getElementById('calendarFeedbackMsg');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 4500);
+      }
+    }
+
+    async function handleRsvpSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('guestName');
+      const errorMsg = document.getElementById('nameErrorMsg');
+      const submitBtn = document.getElementById('submitRsvpBtn');
+      const status = document.querySelector('input[name="attendanceStatus"]:checked')?.value || 'attending';
+      const notes = (document.getElementById('guestNotes')?.value || '').trim();
+      const cleanName = (nameInput?.value || '').trim();
+
+      if (!cleanName) {
+        errorMsg?.classList.remove('hidden');
+        nameInput?.focus();
+        return;
+      }
+      errorMsg?.classList.add('hidden');
+
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = 'جاري حفظ ردكم...';
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submitRsvp',
+            name: cleanName,
+            status: status,
+            notes: notes,
+          }),
+        });
+
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error || 'SERVER_ERROR');
+
+        document.getElementById('rsvpForm')?.classList.add('hidden');
+        const successBox = document.getElementById('rsvpSuccessMessage');
+        const successDetail = document.getElementById('rsvpSuccessDetail');
+        if (successDetail) {
+          successDetail.textContent =
+            status === 'attending'
+              ? `شكراً لك يا ${cleanName}؛ تم تسجيل حضوركم بكل سرور.`
+              : `وصلنا اعتذارك اللطيف يا ${cleanName}، ودعواتكم لنا محل تقدير دائم.`;
+        }
+        successBox?.classList.remove('hidden');
+      } catch (err) {
+        alert('تعذر إرسال الرد حالياً، يرجى التحقق من الاتصال والمحاولة مرة أخرى.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+
+    function resetRsvpForm() {
+      const form = document.getElementById('rsvpForm');
+      const successBox = document.getElementById('rsvpSuccessMessage');
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      successBox?.classList.add('hidden');
+    }
+
+    function updateScrollAnimations() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+      const bloomFactor = Math.min(1, scrollY / 420 + 0.12);
+
+      const petalLeftOuter = document.getElementById('petalLeftOuter');
+      const petalRightOuter = document.getElementById('petalRightOuter');
+      const petalFrontLeft = document.getElementById('petalFrontLeft');
+      const petalFrontRight = document.getElementById('petalFrontRight');
+      const petalBack = document.getElementById('petalBack');
+
+      if (petalLeftOuter) {
+        petalLeftOuter.style.transform = `translate(${-bloomFactor * 10}px, ${-bloomFactor * 3}px) rotate(${-bloomFactor * 14}deg)`;
+        petalLeftOuter.style.transformOrigin = '105px 128px';
+      }
+      if (petalRightOuter) {
+        petalRightOuter.style.transform = `translate(${bloomFactor * 10}px, ${-bloomFactor * 3}px) rotate(${bloomFactor * 14}deg)`;
+        petalRightOuter.style.transformOrigin = '115px 128px';
+      }
+      if (petalFrontLeft) {
+        petalFrontLeft.style.transform = `translate(${-bloomFactor * 7}px, ${bloomFactor * 2}px) rotate(${-bloomFactor * 18}deg)`;
+        petalFrontLeft.style.transformOrigin = '108px 132px';
+      }
+      if (petalFrontRight) {
+        petalFrontRight.style.transform = `translate(${bloomFactor * 7}px, ${bloomFactor * 2}px) rotate(${bloomFactor * 18}deg)`;
+        petalFrontRight.style.transformOrigin = '112px 132px';
+      }
+      if (petalBack) {
+        petalBack.style.transform = `scale(${1 + bloomFactor * 0.06}) translateY(${-bloomFactor * 4}px)`;
+        petalBack.style.transformOrigin = '110px 100px';
+      }
+
+      const progressiveEl = document.getElementById('heroProgressiveReveal');
+      if (progressiveEl && (scrollY > 45 || window.__heroTimerPassed)) {
+        progressiveEl.classList.remove('opacity-0', 'translate-y-4');
+        progressiveEl.classList.add('opacity-100', 'translate-y-0');
+      }
+
+      const taifBox = document.getElementById('taifSideBox');
+      const bajilahBox = document.getElementById('bajilahSideBox');
+      if (window.innerWidth >= 768 && taifBox && bajilahBox) {
+        const shift = Math.min(14, progress * 24);
+        taifBox.style.transform = `translateX(${-shift}px)`;
+        bajilahBox.style.transform = `translateX(${shift}px)`;
+      } else if (taifBox && bajilahBox) {
+        taifBox.style.transform = '';
+        bajilahBox.style.transform = '';
+      }
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      items.forEach((el) => observer.observe(el));
+    }
+
+    function toggleAmbientSound() {
+      try {
+        if (!isSoundPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          ambientGain = audioCtx.createGain();
+          ambientGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          ambientGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.4);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+
+          ambientOscillators = [146.83, 220.0, 369.99].map((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            osc.connect(filter);
+            osc.start();
+            return osc;
+          });
+
+          filter.connect(ambientGain);
+          ambientGain.connect(audioCtx.destination);
+          isSoundPlaying = true;
+        } else {
+          if (ambientGain && audioCtx) {
+            ambientGain.gain.setValueAtTime(Math.max(0.0001, ambientGain.gain.value), audioCtx.currentTime);
+            ambientGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+          }
+          setTimeout(() => {
+            ambientOscillators.forEach((osc) => { try { osc.stop(); osc.disconnect(); } catch (_) {} });
+            ambientOscillators = [];
+          }, 420);
+          isSoundPlaying = false;
+        }
+      } catch (_) {
+        isSoundPlaying = false;
+      }
+      document.getElementById('soundToggleBtn')?.setAttribute('aria-pressed', String(isSoundPlaying));
+      document.getElementById('soundLabel').textContent = isSoundPlaying ? 'إيقاف الصوت' : 'موسيقى هادئة';
+      document.getElementById('soundIconMuted')?.classList.toggle('hidden', isSoundPlaying);
+      document.getElementById('soundIconActive')?.classList.toggle('hidden', !isSoundPlaying);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInvitationConfig();
+      fetchLiveConfig();
+      initRevealObserver();
+      updateScrollAnimations();
+      setTimeout(() => {
+        window.__heroTimerPassed = true;
+        updateScrollAnimations();
+      }, 1600);
+    });
+
+    window.addEventListener('scroll', updateScrollAnimations, { passive: true });
+    window.addEventListener('resize', updateScrollAnimations, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة الدعوة — حكاية الهدا وبجيلة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F4EFE4',
+            roseTaif: '#D59DA0',
+            olive: '#616B54',
+            earth: '#683842',
+            mutedGold: '#E8DEC8',
+          },
+          fontFamily: {
+            amiri: ['"Amiri"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            ibm: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            tajawal: ['"Tajawal"', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -20px rgba(104, 56, 66, 0.16)',
+            softCard: '0 10px 35px -15px rgba(104, 56, 66, 0.11)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #F4EFE4;
+      --rose-taif: #D59DA0;
+      --olive: #616B54;
+      --burgundy: #683842;
+      --sand-beige: #E8DEC8;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--burgundy);
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .paper-grain {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(213, 157, 160, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(232, 222, 200, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(97, 107, 84, 0.08) 0%, transparent 50%);
+    }
+  </style>
+</head>
+
+<body class="paper-grain min-h-screen flex flex-col selection:bg-roseTaif/35 selection:text-earth">
+  <header class="border-b border-earth/15 bg-mutedGold/35 backdrop-blur-md px-5 sm:px-8 py-4">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-roseTaif"></span>
+        <span class="font-amiri text-xl sm:text-2xl font-bold text-earth">لوحة إدارة الدعوة</span>
+      </div>
+
+      <div id="adminSessionBar" class="hidden items-center gap-2.5">
+        <a
+          href="index.html"
+          class="px-4 py-2 rounded-full border border-earth/30 text-earth hover:bg-earth hover:text-ivory text-xs sm:text-sm font-tajawal transition-colors"
+        >
+          معاينة صفحة المدعوين
+        </a>
+        <button
+          type="button"
+          onclick="lockAdminDashboard()"
+          class="px-4 py-2 rounded-full bg-earth/10 hover:bg-earth/20 text-earth text-xs sm:text-sm font-tajawal transition-colors"
+        >
+          قفل اللوحة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-5 sm:px-8 py-10 sm:py-14 max-w-5xl w-full mx-auto">
+    <section
+      id="adminGateSection"
+      class="max-w-md mx-auto my-8 rounded-[2rem] bg-mutedGold/45 border border-earth/20 p-7 sm:p-9 text-center shadow-editorial"
+    >
+      <div class="w-12 h-12 rounded-full bg-roseTaif/25 text-earth flex items-center justify-center mx-auto mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0110 0v4" />
+        </svg>
+      </div>
+
+      <span class="text-xs font-tajawal text-olive font-medium">وصول إداري مستقل</span>
+      <h1 class="font-amiri text-3xl font-bold text-earth mt-1 mb-2">تسجيل دخول الإدارة</h1>
+      <p class="font-ibm text-xs sm:text-sm text-earth/75 mb-6 leading-relaxed">
+        أدخل رمز الإدارة لإدارة تفاصيل المناسبة والاطلاع على ردود المدعوين وتصديرها.
+      </p>
+
+      <form id="adminPasscodeForm" onsubmit="verifyAdminPasscode(event)" class="space-y-4 text-right">
+        <div>
+          <label for="adminPasscodeInput" class="block text-xs font-tajawal font-medium text-earth mb-1.5">
+            رمز الإدارة
+          </label>
+          <input
+            id="adminPasscodeInput"
+            type="password"
+            required
+            placeholder="أدخل رمز الإدارة"
+            class="w-full px-4 py-3 rounded-xl bg-ivory/95 border border-earth/25 text-earth placeholder:text-earth/40 focus:outline-none focus:border-earth text-sm font-ibm"
+          />
+          <p id="passcodeErrorMsg" class="hidden text-xs text-earth font-medium font-ibm mt-1.5">
+            رمز الإدارة غير صحيح، يرجى المحاولة مرة أخرى.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-full bg-earth hover:bg-earth/90 text-ivory font-tajawal text-sm sm:text-base font-medium transition-all duration-300 shadow-softCard"
+        >
+          دخول لوحة الإدارة
+        </button>
+      </form>
+    </section>
+
+    <section id="adminWorkspaceSection" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex gap-2">
+          <button
+            id="tabSettingsBtn"
+            type="button"
+            onclick="switchTab('settings')"
+            class="px-5 py-2.5 rounded-full text-sm font-tajawal bg-earth text-ivory transition-colors"
+          >
+            إعدادات الدعوة
+          </button>
+          <button
+            id="tabResponsesBtn"
+            type="button"
+            onclick="switchTab('responses')"
+            class="px-5 py-2.5 rounded-full text-sm font-tajawal bg-mutedGold/50 border border-earth/20 text-earth hover:bg-mutedGold transition-colors"
+          >
+            الردود المسجلة (<span id="responsesCountBadge">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="settingsPanel" class="rounded-[2rem] bg-mutedGold/40 border border-earth/20 p-6 sm:p-8 shadow-editorial">
+        <form id="settingsForm" onsubmit="saveInvitationSettings(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cfgGroom" class="block text-xs font-tajawal text-earth/85 mb-1.5">اسم العريس</label>
+              <input id="cfgGroom" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+            <div>
+              <label for="cfgBride" class="block text-xs font-tajawal text-earth/85 mb-1.5">اسم العروس</label>
+              <input id="cfgBride" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div>
+              <label for="cfgDay" class="block text-xs font-tajawal text-earth/85 mb-1.5">اليوم</label>
+              <input id="cfgDay" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+            <div>
+              <label for="cfgDateLabel" class="block text-xs font-tajawal text-earth/85 mb-1.5">التاريخ الظاهر</label>
+              <input id="cfgDateLabel" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div>
+              <label for="cfgEventIso" class="block text-xs font-tajawal text-earth/85 mb-1.5">تاريخ ووقت العد التنازلي والتقويم</label>
+              <input id="cfgEventIso" type="datetime-local" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+            <div>
+              <label for="cfgTimeLabel" class="block text-xs font-tajawal text-earth/85 mb-1.5">الوقت المعروض</label>
+              <input id="cfgTimeLabel" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div>
+              <label for="cfgCity" class="block text-xs font-tajawal text-earth/85 mb-1.5">المدينة</label>
+              <input id="cfgCity" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+            <div>
+              <label for="cfgVenue" class="block text-xs font-tajawal text-earth/85 mb-1.5">المكان / القاعة</label>
+              <input id="cfgVenue" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="cfgMapUrl" class="block text-xs font-tajawal text-earth/85 mb-1.5">رابط الخريطة</label>
+              <input id="cfgMapUrl" type="url" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="cfgRsvpDeadline" class="block text-xs font-tajawal text-earth/85 mb-1.5">موعد إغلاق تأكيد الحضور (اختياري)</label>
+              <input id="cfgRsvpDeadline" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="cfgAnnouncementText" class="block text-xs font-tajawal text-earth/85 mb-1.5">نص الإعلان</label>
+              <textarea id="cfgAnnouncementText" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="cfgRsvpIntroText" class="block text-xs font-tajawal text-earth/85 mb-1.5">نص التمهيد في تأكيد الحضور</label>
+              <textarea id="cfgRsvpIntroText" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-earth/15">
+            <button
+              type="button"
+              onclick="resetDefaultSettings()"
+              class="px-4 py-2.5 rounded-full border border-earth/25 text-xs sm:text-sm font-tajawal text-earth/85 hover:bg-ivory/70 transition-colors"
+            >
+              استعادة الافتراضي
+            </button>
+
+            <div class="flex items-center gap-3">
+              <span id="saveStatusMsg" class="hidden text-xs font-tajawal text-olive font-medium">
+                تم حفظ الإعدادات بنجاح ✓
+              </span>
+              <button
+                type="submit"
+                class="px-6 py-2.5 rounded-full bg-earth hover:bg-earth/90 text-ivory text-sm font-tajawal transition-colors"
+              >
+                حفظ التغييرات
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="responsesPanel" class="hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+          <div class="p-5 rounded-2xl bg-mutedGold/40 border border-olive/30 shadow-softCard">
+            <div id="statAttendingCount" class="font-amiri text-3xl font-bold text-olive">0</div>
+            <div class="text-xs font-tajawal text-earth/80 mt-1">مؤكدو الحضور</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-mutedGold/40 border border-roseTaif/45 shadow-softCard">
+            <div id="statApologizingCount" class="font-amiri text-3xl font-bold text-earth">0</div>
+            <div class="text-xs font-tajawal text-earth/80 mt-1">الاعتذارات</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm font-ibm text-earth/75">
+            تصدير جميع الردود الحالية إلى ملف CSV متوافق مع Excel.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="clearAllResponses()"
+              class="px-4 py-2.5 rounded-full border border-earth/25 text-xs sm:text-sm font-tajawal text-earth/80 hover:bg-roseTaif/25 transition-colors"
+            >
+              مسح السجل
+            </button>
+            <button
+              type="button"
+              onclick="exportResponsesCsv()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-olive hover:bg-olive/90 text-ivory text-xs sm:text-sm font-tajawal transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>تصدير Excel / CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-earth/20 bg-ivory/90 shadow-softCard">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-earth/15 bg-mutedGold/45 font-tajawal text-earth">
+                <th class="py-3.5 px-4">الاسم الكامل</th>
+                <th class="py-3.5 px-4">الحالة</th>
+                <th class="py-3.5 px-4">الملاحظات</th>
+                <th class="py-3.5 px-4">تاريخ الإرسال</th>
+              </tr>
+            </thead>
+            <tbody id="responsesTableBody" class="divide-y divide-earth/10 font-ibm">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-earth/15 bg-mutedGold/30 py-6 px-5 text-center">
+    <p class="font-ibm text-xs sm:text-sm text-earth/75">
+      «نُسجت هذه التجربة من خيالٍ هندسي، وصيغت تفاصيلها بيد المهندسة وجدان.»
+    </p>
+  </footer>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzH2LuguLF59tx50HxdlVJmkZRvjOxIfbZHVnA0iSbf1Kk6aN-6J4iJLsPKj9xFv3h2/exec';
+    const SESSION_PASSCODE_KEY = 'nikah_admin_session_passcode_v2';
+
+    const DEFAULT_CONFIG = {
+      groomName: 'فيصل العتيبي',
+      brideName: 'سارة الغامدي',
+      day: 'الجمعة',
+      dateLabel: '18 ديسمبر 2026',
+      eventIso: '2026-12-18T20:30',
+      timeLabel: '08:30 مساءً',
+      city: 'الطائف',
+      venue: 'قاعة أجنحة الورد — طريق الهدا',
+      mapUrl: 'https://maps.google.com/?q=Al+Hada+Taif',
+      rsvpDeadline: '2026-12-15',
+      announcementText: 'بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.',
+      rsvpIntroText: 'يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.',
+    };
+
+    let currentConfig = { ...DEFAULT_CONFIG };
+    let currentResponses = [];
+
+    async function verifyAdminPasscode(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('adminPasscodeInput');
+      const errorMsg = document.getElementById('passcodeErrorMsg');
+      const submitBtn = event?.target?.querySelector('button[type="submit"]');
+      const passcode = (input?.value || sessionStorage.getItem(SESSION_PASSCODE_KEY) || '').trim();
+
+      if (!passcode) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري التحقق وجلب البيانات...';
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=getAdminData&passcode=${encodeURIComponent(passcode)}`);
+        const data = await res.json();
+
+        if (!data.ok) {
+          sessionStorage.removeItem(SESSION_PASSCODE_KEY);
+          errorMsg?.classList.remove('hidden');
+          return;
+        }
+
+        sessionStorage.setItem(SESSION_PASSCODE_KEY, passcode);
+        errorMsg?.classList.add('hidden');
+        currentConfig = { ...DEFAULT_CONFIG, ...(data.config || {}) };
+        currentResponses = Array.isArray(data.responses) ? data.responses : [];
+        showWorkspace();
+      } catch (err) {
+        alert('تعذر الاتصال بقاعدة بيانات Google Sheets.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'دخول لوحة الإدارة';
+        }
+      }
+    }
+
+    function lockAdminDashboard() {
+      sessionStorage.removeItem(SESSION_PASSCODE_KEY);
+      document.getElementById('adminWorkspaceSection')?.classList.add('hidden');
+      document.getElementById('adminSessionBar')?.classList.add('hidden');
+      document.getElementById('adminSessionBar')?.classList.remove('flex');
+      document.getElementById('adminGateSection')?.classList.remove('hidden');
+      const input = document.getElementById('adminPasscodeInput');
+      if (input) input.value = '';
+    }
+
+    function showWorkspace() {
+      document.getElementById('adminGateSection')?.classList.add('hidden');
+      document.getElementById('adminWorkspaceSection')?.classList.remove('hidden');
+      const bar = document.getElementById('adminSessionBar');
+      if (bar) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      }
+      populateForm();
+      renderResponses();
+    }
+
+    function switchTab(tab) {
+      const isSettings = tab === 'settings';
+      document.getElementById('settingsPanel')?.classList.toggle('hidden', !isSettings);
+      document.getElementById('responsesPanel')?.classList.toggle('hidden', isSettings);
+
+      const settingsBtn = document.getElementById('tabSettingsBtn');
+      const responsesBtn = document.getElementById('tabResponsesBtn');
+
+      if (settingsBtn) {
+        settingsBtn.className = isSettings
+          ? 'px-5 py-2.5 rounded-full text-sm font-tajawal bg-earth text-ivory transition-colors'
+          : 'px-5 py-2.5 rounded-full text-sm font-tajawal bg-mutedGold/50 border border-earth/20 text-earth hover:bg-mutedGold transition-colors';
+      }
+      if (responsesBtn) {
+        responsesBtn.className = !isSettings
+          ? 'px-5 py-2.5 rounded-full text-sm font-tajawal bg-earth text-ivory transition-colors'
+          : 'px-5 py-2.5 rounded-full text-sm font-tajawal bg-mutedGold/50 border border-earth/20 text-earth hover:bg-mutedGold transition-colors';
+      }
+    }
+
+    function populateForm() {
+      document.getElementById('cfgGroom').value = currentConfig.groomName;
+      document.getElementById('cfgBride').value = currentConfig.brideName;
+      document.getElementById('cfgDay').value = currentConfig.day;
+      document.getElementById('cfgDateLabel').value = currentConfig.dateLabel;
+      document.getElementById('cfgEventIso').value = currentConfig.eventIso;
+      document.getElementById('cfgTimeLabel').value = currentConfig.timeLabel;
+      document.getElementById('cfgCity').value = currentConfig.city;
+      document.getElementById('cfgVenue').value = currentConfig.venue;
+      document.getElementById('cfgMapUrl').value = currentConfig.mapUrl;
+      document.getElementById('cfgRsvpDeadline').value = currentConfig.rsvpDeadline || '';
+      document.getElementById('cfgAnnouncementText').value = currentConfig.announcementText;
+      document.getElementById('cfgRsvpIntroText').value = currentConfig.rsvpIntroText;
+    }
+
+    async function saveInvitationSettings(event) {
+      event.preventDefault();
+      const passcode = sessionStorage.getItem(SESSION_PASSCODE_KEY) || '';
+      const submitBtn = event.target.querySelector('button[type="submit"]');
+
+      const updatedConfig = {
+        groomName: document.getElementById('cfgGroom').value.trim() || DEFAULT_CONFIG.groomName,
+        brideName: document.getElementById('cfgBride').value.trim() || DEFAULT_CONFIG.brideName,
+        day: document.getElementById('cfgDay').value.trim() || DEFAULT_CONFIG.day,
+        dateLabel: document.getElementById('cfgDateLabel').value.trim() || DEFAULT_CONFIG.dateLabel,
+        eventIso: document.getElementById('cfgEventIso').value || DEFAULT_CONFIG.eventIso,
+        timeLabel: document.getElementById('cfgTimeLabel').value.trim() || DEFAULT_CONFIG.timeLabel,
+        city: document.getElementById('cfgCity').value.trim() || DEFAULT_CONFIG.city,
+        venue: document.getElementById('cfgVenue').value.trim() || DEFAULT_CONFIG.venue,
+        mapUrl: document.getElementById('cfgMapUrl').value.trim() || DEFAULT_CONFIG.mapUrl,
+        rsvpDeadline: document.getElementById('cfgRsvpDeadline').value || '',
+        announcementText: document.getElementById('cfgAnnouncementText').value.trim() || DEFAULT_CONFIG.announcementText,
+        rsvpIntroText: document.getElementById('cfgRsvpIntroText').value.trim() || DEFAULT_CONFIG.rsvpIntroText,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الحفظ...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveConfig',
+            passcode: passcode,
+            config: updatedConfig,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+
+        currentConfig = updatedConfig;
+        const statusMsg = document.getElementById('saveStatusMsg');
+        if (statusMsg) {
+          statusMsg.classList.remove('hidden');
+          setTimeout(() => statusMsg.classList.add('hidden'), 3000);
+        }
+      } catch (err) {
+        alert('تعذر حفظ الإعدادات في Google Sheets.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'حفظ التغييرات';
+      }
+    }
+
+    function resetDefaultSettings() {
+      currentConfig = { ...DEFAULT_CONFIG };
+      populateForm();
+    }
+
+    function renderResponses() {
+      const tbody = document.getElementById('responsesTableBody');
+      const badge = document.getElementById('responsesCountBadge');
+      const attendingEl = document.getElementById('statAttendingCount');
+      const apologizingEl = document.getElementById('statApologizingCount');
+
+      const attending = currentResponses.filter((r) => r.status === 'attending');
+      const apologizing = currentResponses.filter((r) => r.status !== 'attending');
+
+      if (badge) badge.textContent = String(currentResponses.length);
+      if (attendingEl) attendingEl.textContent = String(attending.length);
+      if (apologizingEl) apologizingEl.textContent = String(apologizing.length);
+
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (currentResponses.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-7 px-4 text-center text-earth/65">لا توجد ردود مسجلة حالياً.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      currentResponses.forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-mutedGold/25 transition-colors';
+
+        const statusBadge =
+          row.status === 'attending'
+            ? `<span class="inline-block px-2.5 py-1 rounded-full text-xs bg-olive/15 text-olive font-medium">يسعدني الحضور</span>`
+            : `<span class="inline-block px-2.5 py-1 rounded-full text-xs bg-roseTaif/30 text-earth font-medium">أعتذر عن الحضور</span>`;
+
+        const dateStr = row.submittedAt
+          ? new Date(row.submittedAt).toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' })
+          : '—';
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-medium text-earth">${escapeHtml(row.name)}</td>
+          <td class="py-3.5 px-4">${statusBadge}</td>
+          <td class="py-3.5 px-4 text-earth/80">${escapeHtml(row.notes || '—')}</td>
+          <td class="py-3.5 px-4 text-earth/65 whitespace-nowrap">${dateStr}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function clearAllResponses() {
+      if (!confirm('هل أنتِ متأكدة من مسح جميع الردود من قاعدة بيانات Google Sheets؟')) return;
+      const passcode = sessionStorage.getItem(SESSION_PASSCODE_KEY) || '';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'clearResponses', passcode: passcode }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          currentResponses = [];
+          renderResponses();
+        }
+      } catch (err) {
+        alert('تعذر مسح السجل.');
+      }
+    }
+
+    function exportResponsesCsv() {
+      const headers = ['الاسم الكامل', 'الحالة', 'الملاحظات', 'تاريخ الإرسال'];
+      const rows = currentResponses.map((r) => [
+        r.name || '',
+        r.status === 'attending' ? 'يسعدني الحضور' : 'أعتذر عن الحضور',
+        r.notes || '',
+        r.submittedAt ? new Date(r.submittedAt).toLocaleString('ar-SA') : '',
+      ]);
+
+      const csvContent =
+        '\uFEFF' +
+        [headers, ...rows]
+          .map((line) => line.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `nikah-rsvp-${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem(SESSION_PASSCODE_KEY)) {
+        verifyAdminPasscode(null);
+      }
+    });
+  </script>
+</body>
+</html>
