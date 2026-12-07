@@ -218,26 +218,16 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-earth/15">
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-earth/15">
+            <span id="saveStatusMsg" class="hidden text-xs font-tajawal text-olive font-medium">
+              تم حفظ الإعدادات بنجاح ✓
+            </span>
             <button
-              type="button"
-              onclick="resetDefaultSettings()"
-              class="px-4 py-2.5 rounded-full border border-earth/25 text-xs sm:text-sm font-tajawal text-earth/85 hover:bg-ivory/70 transition-colors"
+              type="submit"
+              class="px-6 py-2.5 rounded-full bg-earth hover:bg-earth/90 text-ivory text-sm font-tajawal transition-colors"
             >
-              استعادة الافتراضي
+              حفظ التغييرات
             </button>
-
-            <div class="flex items-center gap-3">
-              <span id="saveStatusMsg" class="hidden text-xs font-tajawal text-olive font-medium">
-                تم حفظ الإعدادات بنجاح ✓
-              </span>
-              <button
-                type="submit"
-                class="px-6 py-2.5 rounded-full bg-earth hover:bg-earth/90 text-ivory text-sm font-tajawal transition-colors"
-              >
-                حفظ التغييرات
-              </button>
-            </div>
           </div>
         </form>
       </div>
@@ -307,22 +297,22 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzH2LuguLF59tx50HxdlVJmkZRvjOxIfbZHVnA0iSbf1Kk6aN-6J4iJLsPKj9xFv3h2/exec';
     const SESSION_PASSCODE_KEY = 'nikah_admin_session_passcode_v2';
 
-    const DEFAULT_CONFIG = {
+    const EMPTY_CONFIG = {
       groomName: '',
       brideName: '',
       day: '',
-      dateLabel: ' ',
+      dateLabel: '',
       eventIso: '',
       timeLabel: '',
       city: '',
       venue: '',
       mapUrl: '',
       rsvpDeadline: '',
-      announcementText: 'بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.',
-      rsvpIntroText: 'يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.',
+      announcementText: '',
+      rsvpIntroText: '',
     };
 
-    let currentConfig = { ...DEFAULT_CONFIG };
+    let currentConfig = { ...EMPTY_CONFIG };
     let currentResponses = [];
 
     async function verifyAdminPasscode(event) {
@@ -351,7 +341,7 @@
 
         sessionStorage.setItem(SESSION_PASSCODE_KEY, passcode);
         errorMsg?.classList.add('hidden');
-        currentConfig = { ...DEFAULT_CONFIG, ...(data.config || {}) };
+        currentConfig = { ...EMPTY_CONFIG, ...(data.config || {}) };
         currentResponses = Array.isArray(data.responses) ? data.responses : [];
         showWorkspace();
       } catch (err) {
@@ -407,18 +397,18 @@
     }
 
     function populateForm() {
-      document.getElementById('cfgGroom').value = currentConfig.groomName;
-      document.getElementById('cfgBride').value = currentConfig.brideName;
-      document.getElementById('cfgDay').value = currentConfig.day;
-      document.getElementById('cfgDateLabel').value = currentConfig.dateLabel;
-      document.getElementById('cfgEventIso').value = currentConfig.eventIso;
-      document.getElementById('cfgTimeLabel').value = currentConfig.timeLabel;
-      document.getElementById('cfgCity').value = currentConfig.city;
-      document.getElementById('cfgVenue').value = currentConfig.venue;
-      document.getElementById('cfgMapUrl').value = currentConfig.mapUrl;
+      document.getElementById('cfgGroom').value = currentConfig.groomName || '';
+      document.getElementById('cfgBride').value = currentConfig.brideName || '';
+      document.getElementById('cfgDay').value = currentConfig.day || '';
+      document.getElementById('cfgDateLabel').value = currentConfig.dateLabel || '';
+      document.getElementById('cfgEventIso').value = currentConfig.eventIso || '';
+      document.getElementById('cfgTimeLabel').value = currentConfig.timeLabel || '';
+      document.getElementById('cfgCity').value = currentConfig.city || '';
+      document.getElementById('cfgVenue').value = currentConfig.venue || '';
+      document.getElementById('cfgMapUrl').value = currentConfig.mapUrl || '';
       document.getElementById('cfgRsvpDeadline').value = currentConfig.rsvpDeadline || '';
-      document.getElementById('cfgAnnouncementText').value = currentConfig.announcementText;
-      document.getElementById('cfgRsvpIntroText').value = currentConfig.rsvpIntroText;
+      document.getElementById('cfgAnnouncementText').value = currentConfig.announcementText || '';
+      document.getElementById('cfgRsvpIntroText').value = currentConfig.rsvpIntroText || '';
     }
 
     async function saveInvitationSettings(event) {
@@ -427,18 +417,18 @@
       const submitBtn = event.target.querySelector('button[type="submit"]');
 
       const updatedConfig = {
-        groomName: document.getElementById('cfgGroom').value.trim() || DEFAULT_CONFIG.groomName,
-        brideName: document.getElementById('cfgBride').value.trim() || DEFAULT_CONFIG.brideName,
-        day: document.getElementById('cfgDay').value.trim() || DEFAULT_CONFIG.day,
-        dateLabel: document.getElementById('cfgDateLabel').value.trim() || DEFAULT_CONFIG.dateLabel,
-        eventIso: document.getElementById('cfgEventIso').value || DEFAULT_CONFIG.eventIso,
-        timeLabel: document.getElementById('cfgTimeLabel').value.trim() || DEFAULT_CONFIG.timeLabel,
-        city: document.getElementById('cfgCity').value.trim() || DEFAULT_CONFIG.city,
-        venue: document.getElementById('cfgVenue').value.trim() || DEFAULT_CONFIG.venue,
-        mapUrl: document.getElementById('cfgMapUrl').value.trim() || DEFAULT_CONFIG.mapUrl,
+        groomName: document.getElementById('cfgGroom').value.trim(),
+        brideName: document.getElementById('cfgBride').value.trim(),
+        day: document.getElementById('cfgDay').value.trim(),
+        dateLabel: document.getElementById('cfgDateLabel').value.trim(),
+        eventIso: document.getElementById('cfgEventIso').value,
+        timeLabel: document.getElementById('cfgTimeLabel').value.trim(),
+        city: document.getElementById('cfgCity').value.trim(),
+        venue: document.getElementById('cfgVenue').value.trim(),
+        mapUrl: document.getElementById('cfgMapUrl').value.trim(),
         rsvpDeadline: document.getElementById('cfgRsvpDeadline').value || '',
-        announcementText: document.getElementById('cfgAnnouncementText').value.trim() || DEFAULT_CONFIG.announcementText,
-        rsvpIntroText: document.getElementById('cfgRsvpIntroText').value.trim() || DEFAULT_CONFIG.rsvpIntroText,
+        announcementText: document.getElementById('cfgAnnouncementText').value.trim(),
+        rsvpIntroText: document.getElementById('cfgRsvpIntroText').value.trim(),
       };
 
       submitBtn.disabled = true;
@@ -469,11 +459,6 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'حفظ التغييرات';
       }
-    }
-
-    function resetDefaultSettings() {
-      currentConfig = { ...DEFAULT_CONFIG };
-      populateForm();
     }
 
     function renderResponses() {
