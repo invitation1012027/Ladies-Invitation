@@ -132,27 +132,6 @@
       <span class="w-2 h-2 rounded-full bg-roseTaif"></span>
       <span class="hidden sm:inline">الهدا وبجيلة</span>
     </a>
-
-    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
-      <button
-        id="soundToggleBtn"
-        type="button"
-        onclick="toggleAmbientSound()"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/85 backdrop-blur-md border border-earth/20 text-earth hover:border-earth/45 hover:bg-mutedGold/40 transition-all duration-300 shadow-sm text-xs sm:text-sm font-tajawal"
-        aria-pressed="false"
-        title="تشغيل أو إيقاف النغمة الهادئة"
-      >
-        <svg id="soundIconMuted" class="w-4 h-4 text-earth/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6" />
-        </svg>
-        <svg id="soundIconActive" class="w-4 h-4 text-olive hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
-        </svg>
-        <span id="soundLabel">موسيقى هادئة</span>
-      </button>
-    </div>
   </header>
 
   <main>
@@ -412,18 +391,14 @@
             بكل الحب... نشارككم فرحتنا
           </h2>
 
-          <p id="announcementText" class="font-ibm text-base sm:text-lg text-earth/85 max-w-xl mx-auto leading-relaxed mb-10">
-            بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.
-          </p>
+          <p id="announcementText" class="font-ibm text-base sm:text-lg text-earth/85 max-w-xl mx-auto leading-relaxed mb-10"></p>
 
           <div class="my-6 py-6 px-4 border-y border-earth/20 max-w-2xl mx-auto">
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-7">
               <span
                 id="displayGroomName"
                 class="font-ruqaa text-4xl sm:text-6xl text-earth leading-relaxed"
-              >
-                
-              </span>
+              ></span>
 
               <span class="font-amiri italic text-2xl sm:text-4xl text-roseTaif font-bold px-2">
                 و
@@ -432,9 +407,7 @@
               <span
                 id="displayBrideName"
                 class="font-ruqaa text-4xl sm:text-6xl text-earth leading-relaxed"
-              >
-                
-              </span>
+              ></span>
             </div>
           </div>
 
@@ -469,7 +442,7 @@
           </div>
           <div>
             <span class="block text-xs font-tajawal text-earth/70 mb-0.5">اليوم</span>
-            <span id="detailDay" class="font-ibm text-base sm:text-lg font-medium text-earth">الجمعة</span>
+            <span id="detailDay" class="font-ibm text-base sm:text-lg font-medium text-earth"></span>
           </div>
         </div>
 
@@ -482,7 +455,7 @@
           </div>
           <div>
             <span class="block text-xs font-tajawal text-earth/70 mb-0.5">التاريخ</span>
-            <span id="detailDateText" class="font-ibm text-base sm:text-lg font-medium text-earth">18 ديسمبر 2026</span>
+            <span id="detailDateText" class="font-ibm text-base sm:text-lg font-medium text-earth"></span>
           </div>
         </div>
 
@@ -494,7 +467,7 @@
           </div>
           <div>
             <span class="block text-xs font-tajawal text-earth/70 mb-0.5">الوقت</span>
-            <span id="detailTime" class="font-ibm text-base sm:text-lg font-medium text-earth">08:30 مساءً</span>
+            <span id="detailTime" class="font-ibm text-base sm:text-lg font-medium text-earth"></span>
           </div>
         </div>
 
@@ -506,7 +479,7 @@
           </div>
           <div>
             <span class="block text-xs font-tajawal text-earth/70 mb-0.5">المدينة</span>
-            <span id="detailCity" class="font-ibm text-base sm:text-lg font-medium text-earth">الطائف</span>
+            <span id="detailCity" class="font-ibm text-base sm:text-lg font-medium text-earth"></span>
           </div>
         </div>
 
@@ -519,12 +492,12 @@
           </div>
           <div>
             <span class="block text-xs font-tajawal text-earth/70 mb-0.5">المكان</span>
-            <span id="detailVenue" class="font-ibm text-base sm:text-lg font-medium text-earth">قاعة أجنحة الورد — طريق الهدا</span>
+            <span id="detailVenue" class="font-ibm text-base sm:text-lg font-medium text-earth"></span>
           </div>
         </div>
       </div>
 
-      <div class="reveal-item rounded-3xl bg-mutedGold/35 border border-earth/20 p-6 sm:p-10 text-center shadow-softCard">
+      <div id="countdownCard" class="hidden reveal-item rounded-3xl bg-mutedGold/35 border border-earth/20 p-6 sm:p-10 text-center shadow-softCard">
         <div id="countdownWrapper">
           <p id="countdownLabel" class="text-xs sm:text-sm font-tajawal text-earth/80 mb-4">
             متبقٍ على لقائنا الغالي
@@ -567,7 +540,7 @@
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
             <a
               id="mapLinkBtn"
-              href="https://maps.google.com/?q=Al+Hada+Taif"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-earth text-earth hover:bg-earth hover:text-ivory font-tajawal text-sm sm:text-base transition-all duration-300"
@@ -615,9 +588,7 @@
         <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold mb-4">
           بوجودكم تكتمل فرحتنا
         </h2>
-        <p id="rsvpIntroText" class="font-ibm text-base sm:text-lg text-earth/85 leading-relaxed max-w-xl mx-auto">
-          يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.
-        </p>
+        <p id="rsvpIntroText" class="font-ibm text-base sm:text-lg text-earth/85 leading-relaxed max-w-xl mx-auto"></p>
         <p id="rsvpDeadlineNote" class="text-xs sm:text-sm font-tajawal text-olive font-medium mt-3"></p>
       </div>
 
@@ -766,10 +737,10 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzH2LuguLF59tx50HxdlVJmkZRvjOxIfbZHVnA0iSbf1Kk6aN-6J4iJLsPKj9xFv3h2/exec';
 
-    const DEFAULT_CONFIG = {
+    let invitationConfig = {
       groomName: '',
       brideName: '',
-      day: 'الجمعة',
+      day: '',
       dateLabel: '',
       eventIso: '',
       timeLabel: '',
@@ -777,40 +748,34 @@
       venue: '',
       mapUrl: '',
       rsvpDeadline: '',
-      announcementText: 'بكل محبة وفرح، نعلن عقد قراننا ونسعد بمشاركتكم هذه اللحظة الغالية.',
-      rsvpIntroText: 'يسعدنا تشريفكم ومشاركتكم فرحتنا، ونرجو تأكيد حضوركم أو إرسال اعتذاركم اللطيف.',
+      announcementText: '',
+      rsvpIntroText: '',
     };
-
-    let invitationConfig = { ...DEFAULT_CONFIG };
     let countdownInterval = null;
-    let audioCtx = null;
-    let ambientGain = null;
-    let ambientOscillators = [];
-    let isSoundPlaying = false;
 
     async function fetchLiveConfig() {
       try {
         const res = await fetch(`${API_URL}?action=getConfig`);
         const data = await res.json();
         if (data.ok && data.config && Object.keys(data.config).length > 0) {
-          invitationConfig = { ...DEFAULT_CONFIG, ...data.config };
+          invitationConfig = { ...invitationConfig, ...data.config };
           renderInvitationConfig();
         }
       } catch (err) {
-        console.warn('تم استخدام الإعدادات الافتراضية:', err);
+        console.warn('تعذر جلب الإعدادات المباشرة:', err);
       }
     }
 
     function renderInvitationConfig() {
-      document.getElementById('displayGroomName').textContent = invitationConfig.groomName;
-      document.getElementById('displayBrideName').textContent = invitationConfig.brideName;
-      document.getElementById('announcementText').textContent = invitationConfig.announcementText;
-      document.getElementById('rsvpIntroText').textContent = invitationConfig.rsvpIntroText;
-      document.getElementById('detailDay').textContent = invitationConfig.day;
-      document.getElementById('detailDateText').textContent = invitationConfig.dateLabel;
-      document.getElementById('detailTime').textContent = invitationConfig.timeLabel;
-      document.getElementById('detailCity').textContent = invitationConfig.city;
-      document.getElementById('detailVenue').textContent = invitationConfig.venue;
+      document.getElementById('displayGroomName').textContent = invitationConfig.groomName || '';
+      document.getElementById('displayBrideName').textContent = invitationConfig.brideName || '';
+      document.getElementById('announcementText').textContent = invitationConfig.announcementText || '';
+      document.getElementById('rsvpIntroText').textContent = invitationConfig.rsvpIntroText || '';
+      document.getElementById('detailDay').textContent = invitationConfig.day || '';
+      document.getElementById('detailDateText').textContent = invitationConfig.dateLabel || '';
+      document.getElementById('detailTime').textContent = invitationConfig.timeLabel || '';
+      document.getElementById('detailCity').textContent = invitationConfig.city || '';
+      document.getElementById('detailVenue').textContent = invitationConfig.venue || '';
       document.getElementById('mapLinkBtn').href = sanitizeUrl(invitationConfig.mapUrl);
 
       updateRsvpDeadlineState();
@@ -818,11 +783,12 @@
     }
 
     function sanitizeUrl(url) {
+      if (!url) return '#';
       try {
         const parsed = new URL(url);
         if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
       } catch (_) {}
-      return 'https://maps.google.com';
+      return '#';
     }
 
     function updateRsvpDeadlineState() {
@@ -854,6 +820,15 @@
 
     function startCountdownTimer() {
       if (countdownInterval) clearInterval(countdownInterval);
+      const cardEl = document.getElementById('countdownCard');
+
+      if (!invitationConfig.eventIso) {
+        cardEl?.classList.add('hidden');
+        return;
+      }
+
+      cardEl?.classList.remove('hidden');
+
       const updateTick = () => {
         const target = new Date(invitationConfig.eventIso);
         const now = new Date();
@@ -861,7 +836,12 @@
         const labelEl = document.getElementById('countdownLabel');
         const passedEl = document.getElementById('countdownPassedMsg');
 
-        if (isNaN(target.getTime()) || target.getTime() <= now.getTime()) {
+        if (isNaN(target.getTime())) {
+          cardEl?.classList.add('hidden');
+          return;
+        }
+
+        if (target.getTime() <= now.getTime()) {
           gridEl?.classList.add('hidden');
           labelEl?.classList.add('hidden');
           passedEl?.classList.remove('hidden');
@@ -889,21 +869,28 @@
     }
 
     function addEventToCalendar() {
+      if (!invitationConfig.eventIso) {
+        alert('لم يتم تحديد موعد المناسبة بعد.');
+        return;
+      }
       const startDate = new Date(invitationConfig.eventIso);
-      const validStart = isNaN(startDate.getTime()) ? new Date('2026-12-18T20:30:00') : startDate;
-      const endDate = new Date(validStart.getTime() + 3 * 60 * 60 * 1000);
-      const title = `عقد قران ${invitationConfig.groomName} و ${invitationConfig.brideName}`;
-      const location = `${invitationConfig.venue} — ${invitationConfig.city}`;
-      const description = `${invitationConfig.announcementText} (${invitationConfig.timeLabel})`;
+      if (isNaN(startDate.getTime())) {
+        alert('تاريخ المناسبة غير صالح.');
+        return;
+      }
+      const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
+      const title = `عقد قران ${invitationConfig.groomName} و ${invitationConfig.brideName}`.trim();
+      const location = `${invitationConfig.venue || ''} — ${invitationConfig.city || ''}`.trim();
+      const description = `${invitationConfig.announcementText || ''} (${invitationConfig.timeLabel || ''})`.trim();
 
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//Hada Bajilah Nikah//AR',
         'BEGIN:VEVENT',
-        `UID:nikah-${validStart.getTime()}@hada-bajilah.com`,
+        `UID:nikah-${startDate.getTime()}@hada-bajilah.com`,
         `DTSTAMP:${formatIcsDate(new Date())}`,
-        `DTSTART:${formatIcsDate(validStart)}`,
+        `DTSTART:${formatIcsDate(startDate)}`,
         `DTEND:${formatIcsDate(endDate)}`,
         `SUMMARY:${title.replace(/,/g, '\\,')}`,
         `LOCATION:${location.replace(/,/g, '\\,')}`,
@@ -1061,54 +1048,6 @@
         { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
       );
       items.forEach((el) => observer.observe(el));
-    }
-
-    function toggleAmbientSound() {
-      try {
-        if (!isSoundPlaying) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          ambientGain = audioCtx.createGain();
-          ambientGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          ambientGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.4);
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(520, audioCtx.currentTime);
-
-          ambientOscillators = [146.83, 220.0, 369.99].map((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            osc.type = idx === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            osc.connect(filter);
-            osc.start();
-            return osc;
-          });
-
-          filter.connect(ambientGain);
-          ambientGain.connect(audioCtx.destination);
-          isSoundPlaying = true;
-        } else {
-          if (ambientGain && audioCtx) {
-            ambientGain.gain.setValueAtTime(Math.max(0.0001, ambientGain.gain.value), audioCtx.currentTime);
-            ambientGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
-          }
-          setTimeout(() => {
-            ambientOscillators.forEach((osc) => { try { osc.stop(); osc.disconnect(); } catch (_) {} });
-            ambientOscillators = [];
-          }, 420);
-          isSoundPlaying = false;
-        }
-      } catch (_) {
-        isSoundPlaying = false;
-      }
-      document.getElementById('soundToggleBtn')?.setAttribute('aria-pressed', String(isSoundPlaying));
-      document.getElementById('soundLabel').textContent = isSoundPlaying ? 'إيقاف الصوت' : 'موسيقى هادئة';
-      document.getElementById('soundIconMuted')?.classList.toggle('hidden', isSoundPlaying);
-      document.getElementById('soundIconActive')?.classList.toggle('hidden', !isSoundPlaying);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
