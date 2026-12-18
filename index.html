@@ -203,28 +203,12 @@
           </svg>
         </div>
 
-        <h1
-          id="heroTitle"
-          class="font-amiri text-4xl sm:text-6xl text-earth font-bold tracking-normal leading-tight mb-5 reveal-item is-visible"
-        >
-          ثمة سرٌّ صغير...
-        </h1>
-
         <p
           id="heroSubtext"
-          class="font-ibm text-base sm:text-xl text-earth/85 leading-relaxed max-w-xl mb-6 reveal-item is-visible"
+          class="font-amiri text-3xl sm:text-5xl text-earth font-bold leading-snug max-w-2xl mb-9 reveal-item is-visible"
         >
-          خبّأناه طويلاً، واحتفظنا به بين تفاصيل الأيام... واليوم حان وقت البوح به.
+          من أرضين... تفتّحت حكاية واحدة
         </p>
-
-        <div
-          id="heroProgressiveReveal"
-          class="opacity-0 translate-y-4 transition-all duration-1000 ease-out mb-9 px-5 py-3.5 rounded-2xl bg-mutedGold/45 border border-earth/15"
-        >
-          <p id="heroRevealText" class="font-amiri text-xl sm:text-2xl text-earth font-normal leading-relaxed">
-            نعلن عقد قراننا، وندعوكم لتكونوا أول الشاهدين على البداية.
-          </p>
-        </div>
 
         <div class="flex flex-col items-center gap-6">
           <a
@@ -264,19 +248,7 @@
       id="story"
       class="relative py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto overflow-hidden"
     >
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal-item">
-        <span class="inline-block text-xs sm:text-sm font-tajawal text-olive font-medium tracking-widest mb-3">
-          الرمزية والجذور
-        </span>
-        <h2 class="font-amiri text-3xl sm:text-5xl text-earth font-bold leading-snug mb-6">
-          من أرضين... تفتّحت حكاية واحدة
-        </h2>
-        <p id="storyNarrativeText" class="font-ibm text-base sm:text-xl text-earth/85 leading-loose">
-          من الهدا يبدأ عبير الورد الطائفي الدافئ، ومن بجيلة يزهر اللوز البجلي بصفائه؛ وبين نسمتين مختلفتين وُلدت حكايتنا.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-8 md:gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
         <div
           id="taifSideBox"
           class="reveal-item flex flex-col items-center text-center p-6 sm:p-8 rounded-3xl bg-mutedGold/35 border border-roseTaif/45 shadow-softCard transition-transform duration-700"
@@ -299,16 +271,6 @@
           <p class="font-ibm text-sm text-earth/80 leading-relaxed">
             دفء المرتفعات ونفحات الورد الطائفي التي تمنح الحكاية عبقها الأصيل وحضورها الهادئ.
           </p>
-        </div>
-
-        <div class="flex flex-col items-center justify-center py-4 text-center">
-          <div class="w-16 h-16 rounded-full border border-earth/30 bg-mutedGold/50 flex items-center justify-center mb-3 shadow-sm">
-            <span class="font-amiri text-2xl text-earth">✦</span>
-          </div>
-          <p class="font-amiri italic text-lg sm:text-xl text-earth/85 max-w-[14rem] leading-relaxed">
-            «بين نسمتين مختلفتين... تفتّح اللقاء»
-          </p>
-          <div class="mt-4 w-24 h-[1.5px] bg-gradient-to-r from-roseTaif via-earth/50 to-olive"></div>
         </div>
 
         <div
@@ -1012,12 +974,6 @@
         petalBack.style.transformOrigin = '110px 100px';
       }
 
-      const progressiveEl = document.getElementById('heroProgressiveReveal');
-      if (progressiveEl && (scrollY > 45 || window.__heroTimerPassed)) {
-        progressiveEl.classList.remove('opacity-0', 'translate-y-4');
-        progressiveEl.classList.add('opacity-100', 'translate-y-0');
-      }
-
       const taifBox = document.getElementById('taifSideBox');
       const bajilahBox = document.getElementById('bajilahSideBox');
       if (window.innerWidth >= 768 && taifBox && bajilahBox) {
@@ -1055,10 +1011,6 @@
       fetchLiveConfig();
       initRevealObserver();
       updateScrollAnimations();
-      setTimeout(() => {
-        window.__heroTimerPassed = true;
-        updateScrollAnimations();
-      }, 1600);
     });
 
     window.addEventListener('scroll', updateScrollAnimations, { passive: true });
