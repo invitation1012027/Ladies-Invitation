@@ -162,15 +162,6 @@
         <form id="settingsForm" onsubmit="saveInvitationSettings(event)" class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="cfgGroom" class="block text-xs font-tajawal text-earth/85 mb-1.5">اسم العريس</label>
-              <input id="cfgGroom" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
-            </div>
-            <div>
-              <label for="cfgBride" class="block text-xs font-tajawal text-earth/85 mb-1.5">اسم العروس</label>
-              <input id="cfgBride" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
-            </div>
-
-            <div>
               <label for="cfgDay" class="block text-xs font-tajawal text-earth/85 mb-1.5">اليوم</label>
               <input id="cfgDay" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
             </div>
@@ -205,11 +196,6 @@
             <div class="sm:col-span-2">
               <label for="cfgRsvpDeadline" class="block text-xs font-tajawal text-earth/85 mb-1.5">موعد إغلاق تأكيد الحضور (اختياري)</label>
               <input id="cfgRsvpDeadline" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm" />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="cfgAnnouncementText" class="block text-xs font-tajawal text-earth/85 mb-1.5">نص الإعلان</label>
-              <textarea id="cfgAnnouncementText" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/90 border border-earth/25 text-sm font-ibm"></textarea>
             </div>
 
             <div class="sm:col-span-2">
@@ -397,8 +383,6 @@
     }
 
     function populateForm() {
-      document.getElementById('cfgGroom').value = currentConfig.groomName || '';
-      document.getElementById('cfgBride').value = currentConfig.brideName || '';
       document.getElementById('cfgDay').value = currentConfig.day || '';
       document.getElementById('cfgDateLabel').value = currentConfig.dateLabel || '';
       document.getElementById('cfgEventIso').value = currentConfig.eventIso || '';
@@ -407,7 +391,6 @@
       document.getElementById('cfgVenue').value = currentConfig.venue || '';
       document.getElementById('cfgMapUrl').value = currentConfig.mapUrl || '';
       document.getElementById('cfgRsvpDeadline').value = currentConfig.rsvpDeadline || '';
-      document.getElementById('cfgAnnouncementText').value = currentConfig.announcementText || '';
       document.getElementById('cfgRsvpIntroText').value = currentConfig.rsvpIntroText || '';
     }
 
@@ -417,8 +400,7 @@
       const submitBtn = event.target.querySelector('button[type="submit"]');
 
       const updatedConfig = {
-        groomName: document.getElementById('cfgGroom').value.trim(),
-        brideName: document.getElementById('cfgBride').value.trim(),
+        ...currentConfig,
         day: document.getElementById('cfgDay').value.trim(),
         dateLabel: document.getElementById('cfgDateLabel').value.trim(),
         eventIso: document.getElementById('cfgEventIso').value,
@@ -427,7 +409,6 @@
         venue: document.getElementById('cfgVenue').value.trim(),
         mapUrl: document.getElementById('cfgMapUrl').value.trim(),
         rsvpDeadline: document.getElementById('cfgRsvpDeadline').value || '',
-        announcementText: document.getElementById('cfgAnnouncementText').value.trim(),
         rsvpIntroText: document.getElementById('cfgRsvpIntroText').value.trim(),
       };
 
@@ -572,3 +553,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
